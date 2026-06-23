@@ -11,104 +11,53 @@ public class MicrosoftReadMailExample {
         final String email =
                 "testmail@hexagram.in";
 
-        final String tenantId =
-                "710e5d41-3bae-4729-9181-aa7148cc60ba";
-
-        final String clientId =
-                "35a22e17-b88c-4574-b32f-484b941614fa";
-
-        final String clientSecret =
-                "Ygy8Q~.TBjs6ZNvjH6IorrxHpAgacXjV3hHAxbFY";
+//        final String tenantId =
+//                "710e5d41-3bae-4729-9181-aa7148cc60ba";
+//
+//        final String clientId =
+//                "35a22e17-b88c-4574-b32f-484b941614fa";
+//
+//        final String clientSecret =
+//                "Ygy8Q~.TBjs6ZNvjH6IorrxHpAgacXjV3hHAxbFY";
 
         try {
 
             // Authenticator
 
-            MicrosoftOAuth2Authenticator authenticator =
-                    new MicrosoftOAuth2Authenticator(
-                            email,
-                            tenantId,
-                            clientId,
-                            clientSecret
-                    );
+//            MicrosoftOAuth2Authenticator authenticator =
+//                    new MicrosoftOAuth2Authenticator(
+//                            email,
+//                            tenantId,
+//                            clientId,
+//                            clientSecret
+//                    );
 
             // IMAP Properties
 
             Properties props = new Properties();
 
-            props.put(
-                    "mail.store.protocol",
-                    "imaps"
-            );
+            props.put("mail.store.protocol", "pop3s");
+//            props.put("mail.imaps.host", "outlook.office365.com");
+//            props.put("mail.imaps.port", "993");
+//            props.put("mail.imaps.ssl.enable", "true");
+            props.put("mail.debug", "true");
+            props.put("mail.debug.auth", "true");
+//            props.put("mail.imaps.auth.mechanisms", "XOAUTH2");
 
-            props.put(
-                    "mail.imap.ssl.enable",
-                    "true"
-            );
-
-            props.put(
-                    "mail.imap.auth",
-                    "true"
-            );
-
-            props.put(
-                    "mail.imap.auth.mechanisms",
-                    "XOAUTH2"
-            );
-
-            props.put(
-                    "mail.imap.auth.login.disable",
-                    "true"
-            );
-
-            props.put(
-                    "mail.imap.auth.plain.disable",
-                    "true"
-            );
-
-            props.put(
-                    "mail.imap.sasl.enable",
-                    "true"
-            );
-
-            props.put(
-                    "mail.imap.sasl.mechanisms",
-                    "XOAUTH2"
-            );
-
-            props.put(
-                    "mail.debug",
-                    "true"
-            );
-
-            props.put(
-                    "mail.debug.auth",
-                    "true"
-            );
-
-            props.put(
-                    "mail.imap.auth.ntlm.disable",
-                    "true"
-            );
-
-            props.put(
-                    "mail.imap.auth.xoauth2.disable",
-                    "false"
-            );
+            props.put("mail.pop3s.ssl.enable", "true");
+            props.put("mail.pop3s.auth", "true");
+//            props.put("mail.pop3s.auth.mechanisms", "XOAUTH2");
+//            props.put("mail.pop3s.sasl.enable", "true");
+////            props.put("mail.pop3s.sasl.mechanisms", "XOAUTH2");
+//            props.put("mail.pop3s.auth.login.disable", "true");
+//            props.put("mail.pop3s.auth.plain.disable", "true");
+//            props.put("mail.pop3s.auth.xoauth2.disable", "false");
 
 
             // Session
 
             Session session =
-                    Session.getInstance(
-                            props,
-                            new MicrosoftOAuth2Authenticator(
-                                    email,
-                                    tenantId,
-                                    clientId,
-                                    clientSecret
-                            )
-                    );
+                    Session.getInstance(props);
 
             session.setDebug(true);
 
@@ -144,21 +93,19 @@ public class MicrosoftReadMailExample {
 
 
             Store store =
-                    session.getStore("imaps");
+                    session.getStore("pop3s");
 
             //Connect
+
+            String password = "hexgen@2";
 
             store.connect(
                     "outlook.office365.com",
                     email,
-                    null
+                    password
             );
-
             //Inbox
-
-            Folder inbox =
-                    store.getFolder("INBOX");
-
+            Folder inbox = store.getFolder("INBOX");
             inbox.open(Folder.READ_ONLY);
 
             //Messages

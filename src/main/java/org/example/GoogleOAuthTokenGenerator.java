@@ -82,6 +82,30 @@ public class GoogleOAuthTokenGenerator {
 
         if (responseCode != 200) {
 
+            BufferedReader errorReader =
+                    new BufferedReader(
+                            new InputStreamReader(
+                                    connection.getErrorStream()
+                            )
+                    );
+
+            StringBuilder errorResponse =
+                    new StringBuilder();
+
+            String errorLine;
+
+            while ((errorLine = errorReader.readLine()) != null) {
+
+                errorResponse.append(errorLine);
+            }
+
+            errorReader.close();
+
+            System.out.println(
+                    "GOOGLE ERROR RESPONSE = "
+                            + errorResponse.toString()
+            );
+
             throw new RuntimeException(
                     "Failed to generate access token. HTTP Code : "
                             + responseCode

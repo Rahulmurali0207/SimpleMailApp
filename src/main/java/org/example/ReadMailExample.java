@@ -17,99 +17,58 @@ public class ReadMailExample {
                 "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";
 
         final String refreshToken =
-               "1//04xAwZNwNv7X4CgYIARAAGAQSNwF-L9Ir6ywX8FfoT99I40jlPXnGCuOTdqkOkHWZY74_slfer8-Pwc3I7Fcu67Mb_Ln5L7n_KOU";
+               "1//042OgAspBCQJWCgYIARAAGAQSNwF-L9Ir7cmMuYSxuegJR1ptTe1qx0Yp1dYs7SBLeSaAw1yI-9Cdp-gMx2pHWv75u-AMWRm7gjo";
         try {
 
             Properties props = new Properties();
 
             props.put(
                     "mail.store.protocol",
-                    "imaps"
+                    "pop3s"
             );
 
             props.put(
-                    "mail.imap.ssl.enable",
+                    "mail.pop3s.ssl.enable",
                     "true"
             );
 
             props.put(
-                    "mail.imap.auth",
+                    "mail.pop3s.auth",
                     "true"
             );
 
+//            props.put(
+//                    "mail.pop3s.sasl.enable",
+//                    "true"
+//            );
+
             props.put(
-                    "mail.imap.auth.mechanisms",
+                    "mail.pop3s.sasl.mechanisms",
                     "XOAUTH2"
             );
 
+//            props.put(
+//                    "mail.pop3s.auth.mechanisms",
+//                    "XOAUTH2"
+//            );
+
             props.put(
-                    "mail.imap.auth.login.disable",
+                    "mail.pop3s.auth.login.disable",
                     "true"
             );
 
             props.put(
-                    "mail.imap.auth.plain.disable",
-                    "true"
-            );
-            props.put("mail.imap.sasl.enable", "true");
+                    "mail.pop3s.auth.plain.disable",
+                    "true");
+            props.put("mail.debug", "true");
+            props.put("mail.debug.auth", "true");
 
-            props.put(
-                    "mail.imap.sasl.mechanisms",
-                    "XOAUTH2"
-            );
-
-            props.put(
-                    "mail.imap.auth.ntlm.disable",
-                    "true"
-            );
-
-            props.put(
-                    "mail.imap.auth.xoauth2.disable",
-                    "false"
-            );
-
-            props.put(
-                    "mail.imap.auth.mechanisms",
-                    "XOAUTH2"
-            );
-
-            props.put(
-                    "mail.imap.sasl.enable",
-                    "true"
-            );
-
-            props.put(
-                    "mail.imap.sasl.mechanisms",
-                    "XOAUTH2"
-            );
-
-            props.put(
-                    "mail.imap.auth.login.disable",
-                    "true"
-            );
-
-            props.put(
-                    "mail.imap.auth.plain.disable",
-                    "true"
-            );
-
-            props.put(
-                    "mail.imap.auth.ntlm.disable",
-                    "true"
-            );
-            props.put(
-                    "mail.imap.auth.mechanisms",
-                    "XOAUTH2"
-            );
-
-            props.put(
-                    "mail.imap.auth.xoauth2.disable",
-                    "false"
-            );
-            props.put("mail.imaps.auth.mechanisms", "XOAUTH2");
-            props.put("mail.imaps.sasl.enable", "true");
-            props.put("mail.imaps.sasl.mechanisms", "XOAUTH2");
-
+            props.put("mail.pop3s.auth.mechanisms", "XOAUTH2");
+//            props.put("mail.pop3s.auth.xoauth2.disable", "false");
+//            props.put("mail.pop3s.sasl.enable", "true");
+//            props.put("mail.pop3s.sasl.mechanisms", "XOAUTH2");
+            props.put("mail.store.protocol", "pop3s");
+            props.put("mail.pop3s.ssl.enable", "true");
 
             String accessToken =
                     GoogleOAuthTokenGenerator
@@ -124,10 +83,10 @@ public class ReadMailExample {
             session.setDebug(true);
 
             Store store =
-                    session.getStore("imaps");
+                    session.getStore("pop3s");
 
             System.out.println(
-                    "Connecting to Gmail IMAP..."
+                    "Connecting to Gmail POP3..."
             );
 
             System.out.println(
@@ -141,8 +100,8 @@ public class ReadMailExample {
             );
 
             store.connect(
-                    "imap.gmail.com",
-                    993,
+                    "pop.gmail.com",
+                    995,
                     email,
                     accessToken
             );
